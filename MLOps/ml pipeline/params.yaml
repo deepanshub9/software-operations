@@ -1,0 +1,34 @@
+# DVC Parameters File
+
+# Data parameters
+data:
+  test_size: 0.2
+  random_state: 42
+
+# Feature engineering parameters
+feature_engineering:
+  polynomial_degree: 2
+  n_features_select: 15
+  feature_selection_method: "univariate"
+
+# Model parameters
+models:
+  random_forest:
+    n_estimators: [50, 100, 200]
+    max_depth: [10, 20, null]
+    min_samples_split: [2, 5]
+
+  gradient_boosting:
+    n_estimators: [50, 100, 200]
+    learning_rate: [0.01, 0.1, 0.2]
+    max_depth: [3, 5, 7]
+
+  logistic_regression:
+    C: [0.1, 1, 10]
+    penalty: ["l1", "l2"]
+
+# Training parameters
+training:
+  cv_folds: 5
+  scoring: "accuracy"
+  hyperparameter_tuning: true

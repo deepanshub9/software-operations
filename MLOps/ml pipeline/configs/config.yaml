@@ -1,0 +1,51 @@
+# MLOps Pipeline Configuration
+
+# Data settings
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  features_data_path: "data/features"
+  test_size: 0.2
+  random_state: 42
+
+# Feature engineering settings
+feature_engineering:
+  create_polynomial_features: true
+  polynomial_degree: 2
+  create_statistical_features: true
+  apply_feature_selection: true
+  n_features_to_select: 15
+  feature_selection_method: "univariate" # options: univariate, rfe, pca
+
+# Model training settings
+model_training:
+  perform_hyperparameter_tuning: true
+  cross_validation_folds: 5
+  models_to_train:
+    - "logistic_regression"
+    - "random_forest"
+    - "gradient_boosting"
+    - "svm"
+    - "knn"
+    - "naive_bayes"
+
+# Model evaluation settings
+model_evaluation:
+  generate_plots: true
+  save_predictions: true
+  calculate_feature_importance: true
+
+# MLflow settings
+mlflow:
+  enabled: false
+  experiment_name: "ML Pipeline Experiment"
+  tracking_uri: "http://localhost:5000"
+
+# DVC settings
+dvc:
+  remote_storage: "local" # options: local, s3, gcs, azure
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
